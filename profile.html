@@ -92,7 +92,7 @@ function showAdultWarning(url){
  }
  const stage=document.getElementById('stage');
  stage.dataset.adFree=String(adFree);
- const christmas = false;
+ const christmas = p.username === 'zaso';
  const publicProfile = christmas
    ? {...p,background_url:null,theme:{...p.theme,template:'eclipse',eyebrow:'❄ Merry Christmas ❄',useAccent:false}}
    : p;
