@@ -1,28 +1,9 @@
-zaso.cc Christmas profile source
+Christmas template for zaso.cc
 
-Copy profile.html, 404.html, and the entire christmas folder into the root of your zaso.cc repository. The two HTML files are based on the prior zaso profile update. If you have since edited either HTML file, apply the changes below to your current copies instead.
+Copy 404.html, profile.html, dashboard.html, profile-renderer.js, templates.css, template-preview.html and the entire christmas/ folder into the root of your repository. Keep the existing Supabase configuration and other site files. If those pages have newer edits, merge the changes from the matching files before committing.
 
-In both HTML files, replace this call:
+In Dashboard, choose Christmas under Choose your profile template and click Save profile. Full-screen preview can preview the animation without saving. The Christmas scene and music are used only when the profile's saved theme.template is "christmas". The selected theme can be changed back at any time from the same picker. There is no SQL migration.
 
-ZasoProfiles.render(stage,p,links||[],{showAd:!adFree,showBrand:!adFree,onAdult:showAdultWarning});
+If you set const christmas = true in a public route, use the included replacement for that route. The previous forced theme was a display override and did not change users' saved theme selections. The new route reads the saved selection. Profiles with other templates keep their existing design.
 
-With:
-
-const christmas = p.username === 'zaso';
- const publicProfile = christmas
-   ? {...p,background_url:null,theme:{...p.theme,template:'eclipse',eyebrow:'❄ Merry Christmas ❄',useAccent:false}}
-   : p;
- ZasoProfiles.render(stage,publicProfile,links||[],{showAd:!adFree,showBrand:!adFree,onAdult:showAdultWarning});
- if(christmas){
-   import('./christmas/christmas.js')
-     .then(({mountChristmas})=>mountChristmas(stage))
-     .catch(error=>console.warn('Christmas theme could not load',error));
- }
-
-Replace the existing ZasoEffects.apply line with:
-
-if(window.ZasoEffects)ZasoEffects.apply(christmas?{...p.theme,weather:'none'}:p.theme||{});
-
-The holiday theme activates for the zaso username. Its CSS, snow, Santa animation, and trimmed music load on demand. The profile still gets its display name, avatar, links, roles, and wallet from the existing site code. Keep the existing profile-renderer.js and Supabase configuration.
-
-Commit the files and let your existing hosting deployment finish. Check /zaso and /profile.html?u=zaso. Then check another profile to confirm the Christmas assets are scoped to zaso. Music starts automatically where the browser allows audible autoplay.
+The song on public Christmas profiles still starts 10 seconds into the track. Audible autoplay depends on the browser's settings.
