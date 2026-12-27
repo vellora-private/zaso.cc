@@ -1,0 +1,7 @@
+New Year’s 2027 profile update for zaso.cc
+
+1. Extract the ZIP and copy its HTML, CSS, and JavaScript files plus the new-year/ and valentines/ folders into the root of your site repository. Merge matching files with any newer edits in your repo before deploying.
+2. Deploy using your existing setup. Open template-preview.html?t=new-year or select New Year’s in Dashboard and save the profile.
+3. Profiles saved with Christmas now display New Year’s automatically. Christmas is gone from the template picker, and the old christmas/ folder can be removed from the repo after the replacement is deployed.
+
+The New Year’s profile counts down to January 1, 2027 at midnight Eastern and shows Happy New Year with a fireworks finale afterward. No SQL changes are required.

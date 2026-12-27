@@ -1,0 +1,52 @@
+.profile-stage.zaso-valentines{
+  min-height:100vh;min-height:100svh;padding:clamp(53px,10vh,100px) 22px 72px;
+}
+.valentine-backdrop,.valentine-petals{
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none
+}
+.valentine-backdrop{
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 52% 36%,#25091428 0%,#09040825 66%,#090408a8 100%),
+    linear-gradient(180deg,#0b050a25,#12061010 52%,#13060be0),
+    #1e0811 url('./rose-velvet.webp') center bottom/cover no-repeat;
+}
+.valentine-petals{z-index:1}
+.profile-stage.zaso-valentines .creator{
+  width:min(100%,540px);padding:24px 28px 26px;border-radius:27px;
+  border:1px solid #e5a1ad73;
+  background:linear-gradient(155deg,#2b131de9,#190b14f2 57%,#29131de8);
+  box-shadow:0 26px 100px #090409bb,inset 0 1px #ffe0df2e;
+  backdrop-filter:blur(8px);
+}
+.profile-stage.zaso-valentines .creator::before{
+  content:"";position:absolute;pointer-events:none;inset:5px;border:1px solid #ffd0d31a;border-radius:22px
+}
+.profile-stage.zaso-valentines .z-profile-hero{padding-top:12px}
+.profile-stage.zaso-valentines .z-profile-sigil{color:var(--accent);text-shadow:0 0 15px #f5759875}
+.profile-stage.zaso-valentines .z-avatar-shell{
+  box-shadow:0 0 0 4px #e69ba83e,0 0 0 7px #da738321,0 0 53px #db6d8947
+}
+.profile-stage.zaso-valentines .z-avatar-star{
+  font-size:0;color:#f1b7bf;background:#4b1929
+}
+.profile-stage.zaso-valentines .z-avatar-star::after{content:"♥";font:15px/1 var(--serif)}
+.profile-stage.zaso-valentines .z-eyebrow{color:var(--accent);letter-spacing:.19em}
+.profile-stage.zaso-valentines .creator h1.z-display-name{
+  color:var(--ink);text-shadow:0 0 34px #e77e913c;letter-spacing:-.065em
+}
+.profile-stage.zaso-valentines .creator-links a.z-social-card{
+  background:linear-gradient(118deg,#76294039,var(--link));border-color:var(--linkborder)
+}
+.profile-stage.zaso-valentines .creator-links a.z-social-card:hover{
+  background:linear-gradient(118deg,#8d38516b,var(--link));border-color:var(--accent)
+}
+.profile-stage.zaso-valentines .z-social-icon{color:var(--accent);background:#5e25365c}
+.profile-stage.zaso-valentines .z-wallet-box{background:var(--card)}
+@media(max-width:620px){
+  .profile-stage.zaso-valentines{padding:46px 14px 57px}
+  .profile-stage.zaso-valentines .creator{padding:17px 14px 20px}
+  .valentine-backdrop{background-position:62% bottom}
+}
+.profile-stage.zaso-valentines.z-demo{padding-top:160px}
+@media(max-width:620px){.profile-stage.zaso-valentines.z-demo{padding-top:205px}}
