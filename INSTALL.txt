@@ -1,9 +1,9 @@
-Christmas template for zaso.cc
+zaso.cc mobile, dashboard, and profile fixes
 
-Copy 404.html, profile.html, dashboard.html, profile-renderer.js, templates.css, template-preview.html and the entire christmas/ folder into the root of your repository. Keep the existing Supabase configuration and other site files. If those pages have newer edits, merge the changes from the matching files before committing.
+Extract the ZIP. Copy the files and seasonal folders into the top level of your existing zaso.cc GitHub Pages source folder, replacing the matching files, and deploy as usual. If you edited any matching file since the previous release, merge your edits before committing.
 
-In Dashboard, choose Christmas under Choose your profile template and click Save profile. Full-screen preview can preview the animation without saving. The Christmas scene and music are used only when the profile's saved theme.template is "christmas". The selected theme can be changed back at any time from the same picker. There is no SQL migration.
+index.html stacks all three plans into cards on phones and retains the desktop comparison.
+dashboard.html adds readable palette controls, an accurate color sample, and an embedded view of the published profile. Save a profile or its links to refresh the published view.
+profile.html and 404.html load the compact Spotify player on both profile URLs. The template preview and dashboard use the same updated profile assets.
 
-If you set const christmas = true in a public route, use the included replacement for that route. The previous forced theme was a display override and did not change users' saved theme selections. The new route reads the saved selection. Profiles with other templates keep their existing design.
-
-The song on public Christmas profiles still starts 10 seconds into the track. Audible autoplay depends on the browser's settings.
+No SQL or other database changes are required.
