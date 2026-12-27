@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://taisoikscxytvgmcgjgr.supabase.co; img-src 'self' https: data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=5">
+<title>Zaso Texting</title>
+<script defer src="supabase.js"></script>
+<script defer src="supabase-config.js"></script>
+<script defer src="openpgp.min.js"></script>
+<script defer src="keys.js?v=5"></script>
+<script defer src="devices.js?v=5"></script>
+<script defer src="qr.min.js?v=5"></script>
+<script defer src="push.js?v=5"></script>
+<script defer src="app.js?v=5"></script>
+</head>
+<body>
+<main id="install-page" class="install">
+  <header><a href="../">zaso.cc</a></header>
+  <img class="app-icon" src="icon-192.png" alt="" width="66" height="66">
+  <h1>Zaso Texting</h1>
+  <p class="lead">Private messages with the people you know on zaso.cc.</p>
+  <p id="install-message">Install Texting on your phone, then open it from your Home Screen.</p>
+  <section class="install-card"><h2>iPhone</h2><ol><li>Open this page in Safari and tap Share.</li><li>Tap <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> if shown, then tap Add.</li></ol></section>
+  <section class="install-card"><h2>Android</h2><ol><li>Open this page in Chrome.</li><li>Open the menu and tap <strong>Add to Home screen</strong>, then Install if prompted.</li><li>Open the <strong>Zaso Texting</strong> icon.</li></ol></section>
+  <button class="primary" id="install-button" type="button" hidden>Install Zaso Texting</button>
+</main>
+<main id="app" class="app" hidden>
+  <section id="login" class="auth screen">
+    <div class="auth-inner">
+      <img class="app-icon" src="icon-192.png" alt="" width="58" height="58">
+      <h1>Zaso Texting</h1><p>Sign in with your zaso.cc account.</p>
+      <form id="signin-form">
+        <label for="signin-name">Username</label><input id="signin-name" placeholder="@username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="21" required>
+        <label for="signin-password">Password</label><input id="signin-password" type="password" placeholder="Your password" autocomplete="current-password" required>
+        <button type="submit" class="primary">Sign in</button>
+      </form>
+      <form id="legacy-form" hidden><label for="legacy-password">Previous Texting passphrase</label><input id="legacy-password" type="password" autocomplete="off" required><button class="primary">Unlock this device</button></form>
+      <div id="device-unlock" class="device-controls" hidden>
+        <button type="button" id="start-link" class="primary">Link from another device</button>
+        <button type="button" id="show-recovery" class="text-button">Use a recovery code</button>
+        <div id="link-offer" class="detail-card" hidden>
+          <p>On your signed-in phone, open Settings → Privacy &amp; Security → Link a device. Scan this QR code or paste the link code there.</p>
+          <canvas id="link-qr" aria-label="Device linking QR code"></canvas>
+          <code id="link-code"></code>
+          <button type="button" id="copy-link" class="text-button">Copy link code</button>
+          <button type="button" id="cancel-link" class="text-button">Cancel link</button>
+        </div>
+        <form id="recovery-form" hidden>
+          <label for="recovery-code">Saved recovery code</label>
+          <input id="recovery-code" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          <button class="primary">Restore encrypted chats</button>
+        </form>
+      </div>
+      <p id="auth-status" class="status" role="status"></p>
+      <button id="switch-account" type="button" class="text-button" hidden>Use another account</button>
+      <a href="../auth.html" target="_blank" rel="noopener">Manage your zaso.cc account</a>
+    </div>
+  </section>
+
+  <section id="inbox" class="screen" hidden>
+    <header class="topbar"><h1>Chats</h1><button class="icon" type="button" data-screen="settings" aria-label="Settings"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 4.4 10 2h4l.5 2.4 1.7 1 2.3-.8 2 3.5-1.8 1.6v2l1.8 1.6-2 3.5-2.3-.8-1.7 1-.5 2.4h-4l-.5-2.4-1.7-1-2.3.8-2-3.5 1.8-1.6v-2L3.5 8.1l2-3.5 2.3.8z" transform="translate(0 1)"/><circle cx="12" cy="11.7" r="2.7"/></svg></button></header>
+    <form class="searchbar" id="find-form"><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></span><input id="search" placeholder="Search" aria-label="Search chats or enter a username" autocapitalize="none" spellcheck="false" autocomplete="off" maxlength="48"><button type="submit">Find</button></form>
+    <nav class="filters" aria-label="Chat filters"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="unread" aria-pressed="false">Unread <span id="unread-count" class="count" hidden></span></button><button type="button" data-filter="groups" aria-pressed="false">Groups</button><button type="button" data-filter="channels" aria-pressed="false">Channels</button></nav>
+    <div id="inbox-status" class="status" role="status"></div>
+    <div class="list-scroller"><div id="chats" aria-label="Chats"></div><div id="empty" class="empty"></div></div>
+    <nav class="bottom-bar" aria-label="Sections"><button type="button" data-filter="all" aria-current="page"><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3C6.3 3 2 6.4 2 11c0 3 1.8 5.4 4.2 6.7l-.8 3.4 4.5-2.3c.7.1 1.4.2 2.1.2 5.7 0 10-3.4 10-8S17.7 3 12 3Z"/></svg></span>Chats</button><button type="button" data-filter="groups"><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3.2"/><path d="M6 21v-2.5a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4V21M5 5.6a2.7 2.7 0 0 0 0 5.3m14-5.3a2.7 2.7 0 0 1 0 5.3M1.5 19.5v-1.8a3.4 3.4 0 0 1 3.4-3.4m17.6 5.2v-1.8a3.4 3.4 0 0 0-3.4-3.4"/></svg></span>Groups</button><button type="button" data-screen="settings"><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7.2" r="3.25"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2z"/></svg></span>Profile</button></nav>
+  </section>
+
+  <section id="conversation" class="screen conversation" hidden>
+    <header class="topbar thread-head"><button type="button" class="icon back" data-screen="inbox" aria-label="Back to chats"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 4-8 8 8 8"/></svg></button><span id="peer-avatar" class="avatar"></span><div class="peer"><h1 id="peer-name"></h1><p id="peer-note"></p></div><button id="thread-menu-button" type="button" class="icon" aria-label="Conversation options" aria-expanded="false" aria-controls="thread-menu"><svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.55"/><circle cx="12" cy="12" r="1.55"/><circle cx="12" cy="19" r="1.55"/></svg></button></header>
+    <div id="thread-menu" class="thread-menu" hidden><button id="thread-security" type="button">Verify encryption key</button><button id="disconnect" type="button">Disconnect</button></div>
+    <div id="thread-actions" class="thread-actions" hidden></div>
+    <div id="verification" class="verify" hidden><strong>Contact fingerprint</strong><p>Compare this with your contact in person or over a trusted channel.</p><code id="peer-fingerprint"></code><button class="primary" id="verify-key" type="button">Fingerprint matches</button></div>
+    <ol id="messages" class="messages" aria-label="Messages"></ol>
+    <p id="chat-status" class="status" role="status"></p>
+    <div id="attachment" class="attachment" hidden><span id="attachment-name"></span><button type="button" id="remove-attachment">Remove</button></div>
+    <div id="emoji-panel" class="emoji-panel" hidden></div>
+    <form id="compose" class="compose" hidden>
+      <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
+      <button type="button" id="attach" class="icon" aria-label="Attach a photo"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.3 11.3 20a4.5 4.5 0 0 1-6.4-6.4l9.6-9.5a3 3 0 0 1 4.2 4.2L9 17.9a1.5 1.5 0 0 1-2.1-2.1l8.6-8.6"/></svg></button>
+      <div class="message-field"><textarea id="message" placeholder="Message…" aria-label="Message" maxlength="2000" rows="1"></textarea><button type="button" id="emoji" class="icon" aria-label="Emoji"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M7.8 14a4.5 4.5 0 0 0 8.4 0M9 9h.01M15 9h.01"/></svg></button></div>
+      <button type="submit" class="send" aria-label="Send message"><svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="m3 3 19 9-19 9 4.5-8L16 12l-8.5-1z"/></svg></button>
+    </form>
+  </section>
+
+  <section id="settings" class="screen settings" hidden>
+    <header class="topbar"><button type="button" class="icon back" data-screen="inbox" aria-label="Back to chats"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 4-8 8 8 8"/></svg></button><h1>Settings</h1></header>
+    <div class="settings-body list-scroller">
+      <button id="settings-account" type="button" class="account-card" data-setting="account"><span id="account-avatar" class="avatar"></span><span><strong id="account-name"></strong><small id="account-handle"></small></span><span class="chevron" aria-hidden="true">›</span></button>
+      <div class="setting-group">
+        <button type="button" data-setting="account"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7.2" r="3.25"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2z"/></svg></i>Account <span aria-hidden="true">›</span></button>
+        <button type="button" data-setting="security"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></i>Privacy &amp; Security <span aria-hidden="true">›</span></button>
+        <button type="button" data-setting="notifications"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg></i>Notifications <span aria-hidden="true">›</span></button>
+        <button type="button" data-setting="appearance"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 13a9 9 0 0 1-10-10A9 9 0 1 0 21 13Z"/></svg></i>Appearance <small id="appearance-label">Dark</small><span aria-hidden="true">›</span></button>
+        <button type="button" data-setting="storage"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V18c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></i>Data &amp; Storage <span aria-hidden="true">›</span></button>
+        <button type="button" data-setting="chat"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 15.5A3.5 3.5 0 0 1 17 19H9.3L4 22l1.2-4A3.5 3.5 0 0 1 3.5 15V7A3.5 3.5 0 0 1 7 3.5h10A3.5 3.5 0 0 1 20.5 7z"/></svg></i>Chat Settings <span aria-hidden="true">›</span></button>
+      </div>
+      <div class="setting-group">
+        <button type="button" data-setting="help"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.4 2.7c-1 .6-1.4 1.2-1.4 2.3m0 3h.01"/></svg></i>Help <span aria-hidden="true">›</span></button>
+        <button type="button" data-setting="about"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></i>About <span aria-hidden="true">›</span></button>
+      </div>
+      <button class="logout" type="button" id="signout"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5m-1 8h12m-4-4 4 4-4 4"/></svg>Log Out</button><p id="settings-status" class="status" role="status"></p>
+    </div>
+  </section>
+  <section id="setting-detail" class="screen settings" hidden><header class="topbar"><button class="icon back" type="button" data-screen="settings" aria-label="Back to settings"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 4-8 8 8 8"/></svg></button><h1 id="detail-title"></h1></header><div id="detail-content" class="settings-body list-scroller"></div></section>
+</main>
+</body>
+</html>
