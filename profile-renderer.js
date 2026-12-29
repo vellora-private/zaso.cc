@@ -1,6 +1,16 @@
 /* Shared public profile and sample preview renderer. Uses safe DOM APIs for user content. */
 (function(global){
   'use strict';
+  const luxuryThemes=[
+    {"id": "lux-svj", "name": "Aventador SVJ", "brand": "Lamborghini", "description": "Black SVJ · obsidian and gold", "accent": "#f2c777", "badge": "lamborghini"},
+    {"id": "lux-gt3rs", "name": "911 GT3 RS", "brand": "Porsche", "description": "GT3 RS · alpine white and amber", "accent": "#ff9b91", "badge": "porsche"},
+    {"id": "lux-sf90", "name": "SF90 Stradale", "brand": "Ferrari", "description": "Burgundy SF90 · red carbon", "accent": "#ff929b", "badge": "ferrari"},
+    {"id": "lux-765lt", "name": "765LT", "brand": "McLaren", "description": "765LT · carbon and papaya", "accent": "#ffc58e", "badge": "mclaren"},
+    {"id": "lux-chiron", "name": "Chiron Super Sport", "brand": "Bugatti", "description": "Chiron · ultraviolet and red", "accent": "#c7a8ff", "badge": "bugatti"},
+    {"id": "lux-spectre", "name": "Black Badge Spectre", "brand": "Rolls-Royce", "description": "Spectre · vapor violet", "accent": "#d7b4ff", "badge": "rolls-royce"},
+    {"id": "lux-purple-haze", "name": "Purple Haze", "description": "Violet wallpaper · falling magenta leaves", "accent": "#ff75e9", "leaves": true}
+  ];
+  const luxuryById=new Map(luxuryThemes.map(theme=>[theme.id,theme]));
   const TEMPLATES=[
     {id:'afterhours',name:'After Hours',description:'Editorial plum · ambient luxury',accent:'#cfb5ed'},
     {id:'velvet',name:'Velvet',description:'Midnight rose · glass panels',accent:'#f2a7c9'},
@@ -10,7 +20,8 @@
     {id:'champagne',name:'Champagne',description:'Editorial cream · soft gold',accent:'#bd9561'},
     {id:'ember',name:'Ember',description:'Warm copper · sunset smoke',accent:'#ffbd90'},
     {id:'new-year',name:'New Year’s',description:'Waterfront fireworks · countdown to 2027',accent:'#f2cb93'},
-    {id:'valentines',name:'Valentine’s',description:'Burgundy velvet · roses and drifting petals',accent:'#f6adb9'}
+    {id:'valentines',name:'Valentine’s',description:'Burgundy velvet · roses and drifting petals',accent:'#f6adb9'},
+    ...luxuryThemes
   ];
   const legacy={nocturne:'afterhours',aurora:'eclipse',editorial:'champagne',obsidian:'noir',solstice:'ember',christmas:'new-year'};
   function canonical(id){const mapped=legacy[id]||id;return TEMPLATES.some(t=>t.id===mapped)?mapped:'afterhours';}
@@ -21,10 +32,15 @@
       .then(({mountValentines})=>mountValentines(stage))],
   ]);
   function isSeasonalTemplate(id){
-    return seasonalThemes.has(id);
+    return seasonalThemes.has(id)||luxuryById.has(id);
   }
   function mountSeasonalTheme(stage){
-    const mount=seasonalThemes.get(stage.dataset.template);
+    const id=stage.dataset.template;
+    const theme=luxuryById.get(id);
+    const mount=theme
+      ? node=>import('./luxury-themes/effects.js?v=1')
+        .then(({mountLuxury})=>{if(node.dataset.template===id)mountLuxury(node,theme);})
+      : seasonalThemes.get(id);
     if(!mount)return false;
     mount(stage).catch(error=>console.warn('Could not load seasonal theme',error));
     return true;
@@ -141,6 +157,8 @@
     if(global.ZasoFonts)global.ZasoFonts.apply(stage,theme);
     const template=canonical(theme.template);
     stage.dataset.template=template;
+    const luxuryTheme=luxuryById.get(template);
+    stage.classList.toggle('z-luxury',!!luxuryTheme);
     stage.classList.toggle('z-demo',demo);
     stage.style.removeProperty('background-image');
     stage.style.removeProperty('--accent');
@@ -162,7 +180,7 @@
     const hero=element('div','z-profile-hero');
     addText(hero,'div','z-profile-sigil','✧');hero.append(makeAvatar(profile));
     const seasonalEyebrow={valentines:'Happy Valentine’s Day'};
-    addText(hero,'div','z-eyebrow',theme.eyebrow||seasonalEyebrow[template]||'MY LITTLE CORNER OF THE INTERNET');
+    addText(hero,'div','z-eyebrow',theme.eyebrow||luxuryTheme?.name||seasonalEyebrow[template]||'MY LITTLE CORNER OF THE INTERNET');
     const name=String(profile.display_name||profile.username||'your name').trim();
     const display=addText(hero,'h1','z-display-name',name);display.title=name;
     addText(hero,'p','z-handle','@'+String(profile.username||'yourusername'));
@@ -208,5 +226,5 @@
     {title:'@bruh',url:'https://tiktok.com/',icon:'safe|tiktok'},
     {title:'@oos',url:'https://tiktok.com/',icon:'safe|tiktok'},
   ];}
-  global.ZasoProfiles={TEMPLATES,canonical,render,demoProfile,demoLinks,isSeasonalTemplate,mountSeasonalTheme};
+  global.ZasoProfiles={TEMPLATES,canonical,render,demoProfile,demoLinks,isSeasonalTemplate,mountSeasonalTheme,luxuryThemes};
 })(window);

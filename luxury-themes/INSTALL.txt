@@ -1,0 +1,28 @@
+Zaso.cc Luxury Collection and Purple Haze
+
+The archive has three items at its top level.
+Copy profile-renderer.js, templates.css, and the luxury-themes folder into
+the root of your existing zaso.cc GitHub Pages repository. Commit them together.
+Keep your existing profile pages, dashboard, and other theme folders.
+
+Open the dashboard and choose one of the seven new themes. Save the profile,
+then open the public profile in a fresh tab. The car badge plays on page load.
+Purple Haze uses the supplied wallpaper and falling leaf image. Device
+reduced-motion preferences apply to the introductions and falling leaves.
+
+Photo and badge sources
+- Aventador SVJ photograph: https://mir-s3-cdn-cf.behance.net/project_modules/fs/1c87de148023785.62cddf979fe37.jpg
+- 911 GT3 RS photograph: https://wallpapercat.com/w/full/1/6/6/2324868-3840x2160-desktop-4k-porsche-911-gt3-rs-background-photo.jpg
+- Ferrari SF90 photograph: user-supplied ferrari-sf90-2560x1440-21924 (1).webp
+- McLaren 765LT photograph: https://wallpapercave.com/wp/wp15192336.webp
+- Chiron Super Sport photograph: https://images.hdqwalls.com/wallpapers/bugatti-chiron-super-sport-2025-rx.jpg
+- Black Badge Spectre press photograph via Road & Track: https://www.roadandtrack.com/photos/g63800288/see-the-rolls-royce-black-badge-spectre-from-every-angle/
+- Purple Haze wallpaper and leaf sprite: user-supplied artwork
+- Lamborghini emblem: Fuorisalone
+- Porsche crest: Classic.com
+- Ferrari shield: CityPNG
+- McLaren speedmark: FreePNGimg
+- Bugatti badge: PNGEgg
+- Rolls-Royce mark: Simple Icons
+
+The car names identify the subjects of the themes.
