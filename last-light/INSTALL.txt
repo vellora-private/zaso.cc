@@ -1,0 +1,18 @@
+Last Light for zaso.cc
+
+Upload these three items together to the same folder as dashboard.html:
+- profile-renderer.js
+- templates.css
+- last-light/
+
+Replace the existing profile-renderer.js and templates.css files. Keep the
+last-light folder and all its files together at that same level.
+
+After GitHub Pages deploys, refresh your dashboard, choose Last Light,
+and save. The public profile uses the saved username for the garage
+reflection and the existing avatar, display name, bio, badges and links.
+The theme picker and public profile use the same files. If an older
+version is cached immediately after publishing, refresh again after the
+Pages cache updates.
+
+The theme does not require a database migration.
